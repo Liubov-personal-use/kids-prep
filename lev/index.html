@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 5 Maths Contest Preparation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF1E6;
+    --paper-line:#C8D8C0;
+    --ink:#1C2B3A;
+    --ink-soft:#3C4C5C;
+    --red:#C81D25;
+    --board:#24463B;
+    --board-soft:#2F5346;
+    --gold:#B08A2E;
+
+    --c-number:#2C4A6E;
+    --c-arith:#7A2E2E;
+    --c-frac:#B08A2E;
+    --c-ratio:#2E6E64;
+    --c-measure:#5B3A66;
+    --c-geo:#5C6B2E;
+    --c-stats:#A6511F;
+    --c-problem:#47535E;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none !important; transition:none !important;}
+  }
+
+  body{
+    margin:0;
+    font-family:'Atkinson Hyperlegible', sans-serif;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, var(--paper-line) 27px, var(--paper-line) 28px),
+      repeating-linear-gradient(90deg, transparent, transparent 27px, var(--paper-line) 27px, var(--paper-line) 28px);
+    background-attachment:fixed;
+    line-height:1.55;
+  }
+
+  a{color:inherit;}
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    color:var(--ink);
+    margin:0 0 .4em 0;
+  }
+
+  /* ---------- COVER ---------- */
+  .cover{
+    background:linear-gradient(180deg, var(--board) 0%, var(--board-soft) 100%);
+    color:#F3F1E4;
+    padding:64px 24px 90px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:10px solid var(--gold);
+  }
+  .cover::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 90px);
+    pointer-events:none;
+  }
+  .cover-inner{max-width:760px; margin:0 auto; position:relative;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:.78rem;
+    color:var(--gold);
+    margin:0 0 14px 0;
+  }
+  .cover h1{
+    color:#fff;
+    font-size:clamp(2.2rem, 5vw, 3.4rem);
+    font-weight:700;
+    line-height:1.08;
+    max-width:12ch;
+  }
+  .cover-sub{max-width:52ch; color:#D9E0D3; font-size:1.05rem; margin-top:14px;}
+  .cover-fields{display:flex; flex-wrap:wrap; gap:28px; margin-top:40px;}
+  .field{flex:1 1 180px;}
+  .field span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .field .line{margin-top:10px; height:1px; background:rgba(255,255,255,.4);}
+  .stamp{
+    position:absolute; right:8px; top:-6px;
+    width:118px; height:118px;
+    border:3px solid var(--gold);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:500; letter-spacing:.06em; font-size:.85rem;
+    color:var(--gold);
+    transform:rotate(-11deg);
+    line-height:1.3;
+  }
+  @media (max-width:640px){.stamp{display:none;}}
+
+  /* ---------- NAV TABS ---------- */
+  .tabs{
+    position:sticky; top:0; z-index:20;
+    display:flex; gap:6px; overflow-x:auto;
+    padding:12px 16px;
+    background:#E7E9DC;
+    border-bottom:2px solid var(--ink);
+    -webkit-overflow-scrolling:touch;
+  }
+  .tabs a{
+    flex:0 0 auto;
+    display:flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.8rem;
+    text-decoration:none;
+    padding:8px 14px;
+    border:1.5px solid var(--ink);
+    border-radius:3px;
+    background:#fff;
+    white-space:nowrap;
+  }
+  .tabs a:focus-visible, a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visible{
+    outline:3px solid var(--red);
+    outline-offset:2px;
+  }
+  .tabs a .dot{width:9px; height:9px; border-radius:50%; background:var(--dot); display:inline-block;}
+
+  /* ---------- MAIN / PAGES ---------- */
+  main{max-width:840px; margin:0 auto; padding:56px 20px 20px;}
+
+  .page{position:relative; margin-bottom:78px; scroll-margin-top:70px;}
+  .tab-label{
+    position:absolute; top:-30px; right:34px;
+    background:var(--tab); color:#fff;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.78rem; letter-spacing:.04em;
+    padding:10px 18px;
+    clip-path:polygon(0 0, 100% 0, 100% 62%, 91% 100%, 9% 100%, 0 62%);
+  }
+  .page-inner{
+    background:#FBFAF4;
+    border:1px solid #D4D8C8;
+    border-top:7px solid var(--tab);
+    border-radius:2px;
+    padding:40px clamp(20px,4vw,48px);
+    box-shadow:0 1px 0 #D4D8C8, 0 14px 26px -20px rgba(0,0,0,.35);
+  }
+  .page h2{font-size:1.7rem; color:var(--tab); border-bottom:2px solid #E4E4D8; padding-bottom:14px;}
+  .page h3{font-size:1.05rem; margin-top:34px; color:var(--ink);}
+
+  .keyfacts{background:#F1F5EC; border:1px dashed #A9B79E; border-radius:4px; padding:18px 22px;}
+  .keyfacts ul{margin:8px 0 0 0; padding-left:1.2em;}
+  .keyfacts li{margin-bottom:6px;}
+
+  .example{background:#FFFDF7; border-left:4px solid var(--tab); padding:16px 20px; margin-top:14px;}
+  .example p{margin:.4em 0;}
+
+  ol.questions{list-style:none; counter-reset:q; padding:0; margin:14px 0 0 0;}
+  ol.questions > li{counter-increment:q; position:relative; padding:16px 0 16px 52px; border-top:1px solid #E4E4D8;}
+  ol.questions > li:first-child{border-top:none;}
+  ol.questions > li::before{
+    content:"Q" counter(q, decimal-leading-zero);
+    position:absolute; left:0; top:16px;
+    font-family:'IBM Plex Mono', monospace; font-size:.78rem; color:#fff;
+    background:var(--tab); padding:3px 6px; border-radius:3px;
+  }
+  .qrow{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;}
+  .qrow p{margin:0; flex:1 1 320px;}
+
+  details{margin-top:10px;}
+  details summary{
+    cursor:pointer; list-style:none;
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'IBM Plex Mono', monospace; font-size:.78rem;
+    color:var(--red);
+    border:1px solid var(--red); border-radius:3px;
+    padding:5px 10px; background:#fff;
+  }
+  details summary::-webkit-details-marker{display:none;}
+  details summary::before{content:"▸"; transition:transform .15s ease;}
+  details[open] summary::before{transform:rotate(90deg);}
+  .marked{
+    font-family:'Caveat', cursive; color:var(--red); font-size:1.35rem;
+    margin:10px 0 0 4px; line-height:1.3;
+  }
+  .marked .tick{
+    display:inline-block; border:2px solid var(--red); border-radius:50%;
+    width:1.4em; height:1.4em; text-align:center; line-height:1.3em;
+    margin-right:6px; font-family:'Atkinson Hyperlegible', sans-serif;
+    font-size:.9rem; vertical-align:middle;
+  }
+
+  /* ---------- HOME / LEGEND ---------- */
+  .home{
+    background:#FBFAF4;
+    border:1px solid #D4D8C8;
+    border-top:7px solid var(--gold);
+    border-radius:2px;
+    padding:40px clamp(20px,4vw,48px);
+    box-shadow:0 1px 0 #D4D8C8, 0 14px 26px -20px rgba(0,0,0,.35);
+  }
+  .home h2{font-size:1.7rem; color:var(--gold); border-bottom:2px solid #E4E4D8; padding-bottom:14px;}
+  .home > p{max-width:64ch;}
+  .howto{
+    background:#F1F5EC; border:1px dashed #A9B79E; border-radius:4px;
+    padding:16px 20px; margin:18px 0 30px 0;
+  }
+  .howto p{margin:.3em 0;}
+  .legend{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:16px;
+  }
+  .legend-item{display:flex; gap:12px; align-items:flex-start;}
+  .swatch{
+    width:16px; height:16px; border-radius:3px; margin-top:5px; flex:0 0 auto;
+    background:var(--dot);
+  }
+  .legend-item strong{font-family:'IBM Plex Mono', monospace; font-size:.85rem; letter-spacing:.02em;}
+  .legend-item p{margin:.25em 0 0 0; font-size:.92rem; color:var(--ink-soft);}
+
+  /* ---------- PROGRESS TRACKER ---------- */
+  .report .tracker-status{
+    font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--ink-soft);
+  }
+  .report-table{margin:22px 0 30px 0;}
+  .report-row{
+    display:grid;
+    grid-template-columns:120px 1fr 56px;
+    align-items:center; gap:14px;
+    margin-bottom:12px;
+  }
+  .report-label{font-family:'IBM Plex Mono', monospace; font-size:.8rem;}
+  .report-count{font-family:'IBM Plex Mono', monospace; font-size:.78rem; text-align:right; color:var(--ink-soft);}
+  .bar-track{height:10px; background:#E4E4D8; border-radius:5px; overflow:hidden;}
+  .bar-fill{height:100%; width:0%; transition:width .35s ease; border-radius:5px;}
+  .overall{
+    border-top:2px solid #E4E4D8; padding-top:22px; margin-top:6px;
+  }
+  .overall .bar-track{height:16px; margin:10px 0;}
+  .overall .bar-fill{background:var(--gold);}
+  #overallText{font-family:'IBM Plex Mono', monospace; font-size:.85rem;}
+  .grade{
+    font-family:'Caveat', cursive; color:var(--red); font-size:1.6rem; margin-top:10px;
+  }
+  .reset-btn{
+    margin-top:28px;
+    font-family:'IBM Plex Mono', monospace; font-size:.75rem;
+    letter-spacing:.03em; text-transform:uppercase;
+    background:#fff; border:1.5px solid var(--ink); color:var(--ink);
+    padding:9px 16px; border-radius:3px; cursor:pointer;
+  }
+  .reset-btn:hover{background:var(--ink); color:#fff;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--board); color:#F3F1E4; padding:50px 20px 60px; margin-top:20px;}
+  footer .foot-inner{max-width:760px; margin:0 auto;}
+  footer h2{color:#fff; font-size:1.4rem;}
+  .checklist{list-style:none; padding:0; margin:18px 0 0 0; display:grid; gap:12px;}
+  .checklist li{display:flex; gap:12px; align-items:flex-start; font-size:.98rem; color:#DCE3D5;}
+  .checklist li::before{content:"★"; color:var(--gold); flex:0 0 auto;}
+  .foot-note{margin-top:34px; font-family:'IBM Plex Mono', monospace; font-size:.75rem; color:#9FAE97;}
+
+  /* ---------- CORRECTNESS MARK BUTTONS ---------- */
+  .markrow{display:flex; gap:8px; margin-top:12px;}
+  .mark-btn{
+    font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.02em;
+    padding:6px 12px; border-radius:3px; cursor:pointer;
+    background:#fff; border:1.5px solid #B9C2AE; color:var(--ink-soft);
+  }
+  .mark-btn.mark-correct.active{background:#2E6E64; border-color:#2E6E64; color:#fff;}
+  .mark-btn.mark-retry.active{background:var(--red); border-color:var(--red); color:#fff;}
+
+  /* ---------- PLAN PAGE ---------- */
+  .plan-phase{border:1px solid #D4D8C8; border-left:6px solid var(--gold); border-radius:4px; padding:16px 20px; margin-bottom:16px; background:#FFFDF7;}
+  .plan-phase h3{margin:0 0 4px 0; font-size:1.05rem;}
+  .plan-weeks{font-family:'IBM Plex Mono', monospace; font-size:.75rem; color:var(--gold); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px;}
+  .plan-phase ul{margin:8px 0 0 0; padding-left:1.2em;}
+  .plan-phase li{margin-bottom:5px;}
+  .plan-habit{background:#F1F5EC; border:1px dashed #A9B79E; border-radius:4px; padding:16px 20px; margin-top:8px;}
+  .plan-habit h4{margin:0 0 8px 0; font-family:'IBM Plex Mono', monospace; font-size:.8rem; text-transform:uppercase; letter-spacing:.05em;}
+  .plan-habit ul{margin:0; padding-left:1.2em;}
+  .plan-habit li{margin-bottom:6px; font-size:.94rem;}
+
+  /* ---------- MIXED CHALLENGE / STOPWATCH ---------- */
+  .stopwatch{display:flex; align-items:center; gap:14px; background:#F1F5EC; border:1px dashed #A9B79E; border-radius:4px; padding:14px 20px; margin-bottom:20px; flex-wrap:wrap;}
+  .stopwatch-time{font-family:'IBM Plex Mono', monospace; font-size:1.6rem; color:var(--ink); min-width:5ch;}
+  .stopwatch button{
+    font-family:'IBM Plex Mono', monospace; font-size:.75rem; letter-spacing:.03em; text-transform:uppercase;
+    background:#fff; border:1.5px solid var(--ink); color:var(--ink); padding:8px 14px; border-radius:3px; cursor:pointer;
+  }
+  .stopwatch button:hover{background:var(--ink); color:#fff;}
+  .mixed-round{margin-bottom:36px;}
+  .mixed-round h3{margin-top:0;}
+
+  /* ---------- NEEDS ANOTHER LOOK LIST ---------- */
+  .needslist{background:#FEF2F2; border:1px dashed #E2A5A5; border-radius:4px; padding:16px 20px; margin-top:22px;}
+  .needslist h3{margin:0 0 8px 0;}
+  .needslist ul{margin:0; padding-left:1.2em;}
+  .needslist li{margin-bottom:5px; font-size:.92rem;}
+  .needslist a{color:var(--red); text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-inner">
+    <p class="eyebrow">Mathematics · Key Stage 2</p>
+    <h1>Year 5 Contest Preparation</h1>
+    <p class="cover-sub">Notes, worked examples and over 130 practice questions across eight topics plus a mixed challenge round — everything to revise before contest day.</p>
+    <div class="cover-fields">
+      <div class="field"><span>Name</span><div class="line"></div></div>
+      <div class="field"><span>School</span><div class="line"></div></div>
+      <div class="field"><span>Contest date</span><div class="line"></div></div>
+    </div>
+    <div class="stamp">TOP<br>MARKS</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Page navigation">
+  <a href="#home"><span class="dot" style="--dot:var(--gold)"></span>Home</a>
+  <a href="#plan"><span class="dot" style="--dot:var(--gold)"></span>6-Month Plan</a>
+  <a href="#number"><span class="dot" style="--dot:var(--c-number)"></span>Number</a>
+  <a href="#arithmetic"><span class="dot" style="--dot:var(--c-arith)"></span>Arithmetic</a>
+  <a href="#fractions"><span class="dot" style="--dot:var(--c-frac)"></span>Fractions</a>
+  <a href="#ratio"><span class="dot" style="--dot:var(--c-ratio)"></span>Ratio</a>
+  <a href="#measurement"><span class="dot" style="--dot:var(--c-measure)"></span>Measurement</a>
+  <a href="#geometry"><span class="dot" style="--dot:var(--c-geo)"></span>Geometry</a>
+  <a href="#statistics"><span class="dot" style="--dot:var(--c-stats)"></span>Statistics</a>
+  <a href="#problemsolving"><span class="dot" style="--dot:var(--c-problem)"></span>Problem Solving</a>
+  <a href="#mixed"><span class="dot" style="--dot:var(--ink)"></span>Mixed Challenge</a>
+  <a href="#tracker"><span class="dot" style="--dot:var(--red)"></span>Progress</a>
+</nav>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page" id="home">
+  <div class="home">
+    <h2>Welcome</h2>
+    <p>This workbook covers everything a Year 5 pupil (ages 9–10) needs to revise for a primary maths challenge: clear key facts, one fully worked example, and 15 practice questions for each of the eight topics below — 120 questions in total, plus a Mixed Challenge round and a 6-month study plan.</p>
+
+    <div class="howto">
+      <p><strong>How to use each topic page:</strong></p>
+      <p>1. Read the <em>Key facts</em> box, then study the <em>Worked example</em>.</p>
+      <p>2. Try the question on paper <strong>first</strong> — then tap <strong>Show answer</strong> to check your work.</p>
+      <p>3. Be honest with yourself: mark <strong>✓ Got it</strong> if you got it right, or <strong>↻ Needs practice</strong> if you didn't. Both are useful information — there's no downside to marking a wrong answer honestly.</p>
+      <p>4. Visit the <a href="#tracker">Progress page</a> any time to see your coverage and accuracy, and a list of exactly which questions to revisit. Everything is saved automatically and privately on this device.</p>
+      <p>5. Check the <a href="#plan">6-Month Plan</a> page to see what to focus on this week.</p>
+    </div>
+
+    <h3 style="margin-top:0;">Topic legend</h3>
+    <div class="legend">
+      <div class="legend-item"><span class="swatch" style="--dot:var(--c-number)"></span><div><strong>Number</strong><p>Place value, rounding, negative numbers, sequences.</p></div></div>
+      <div class="legend-item"><span class="swatch" style="--dot:var(--c-arith)"></span><div><strong>Arithmetic</strong><p>Mental &amp; written calculation, BODMAS.</p></div></div>
+      <div class="legend-item"><span class="swatch" style="--dot:var(--c-frac)"></span><div><strong>Fractions</strong><p>Fractions, decimals and percentages.</p></div></div>
+      <div class="legend-item"><span class="swatch" style="--dot:var(--c-ratio)"></span><div><strong>Ratio</strong><p>Ratio, proportion and scaling.</p></div></div>
+      <div class="legend-item"><span class="swatch" style="--dot:var(--c-measure)"></span><div><strong>Measurement</strong><p>Length, mass, capacity, time.</p></div></div>
+      <div class="legend-item"><span class="swatch" style="--dot:var(--c-geo)"></span><div><strong>Geometry</strong><p>Angles, shapes, coordinates.</p></div></div>
+      <div class="legend-item"><span class="swatch" style="--dot:var(--c-stats)"></span><div><strong>Statistics</strong><p>Mean, median, mode, range, charts.</p></div></div>
+      <div class="legend-item"><span class="swatch" style="--dot:var(--c-problem)"></span><div><strong>Problem Solving</strong><p>Logic puzzles, multi-step word problems.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6-MONTH PLAN ============ -->
+<section class="page" id="plan">
+  <div class="home">
+    <h2>6-Month Plan</h2>
+    <p>26 weeks to contest day, in four phases. Little and often beats long and rare — aim for 10–15 minutes a day, not one big session a week.</p>
+
+    <div class="plan-phase">
+      <div class="plan-weeks">Weeks 1–8</div>
+      <h3>Foundation Pass</h3>
+      <p>One topic at a time, in small daily doses (3–5 questions), not the whole 15 at once. Read the key facts, study the worked example, then chip away at the practice set across several days.</p>
+      <ul>
+        <li>Roughly one topic per week — Number, Arithmetic, Fractions, Ratio, Measurement, Geometry, Statistics, Problem Solving</li>
+        <li>Mark every question honestly with ✓ Got it / ↻ Needs practice — the Progress page turns this into a real weak-spot list later</li>
+        <li>Revisit the previous week's topic briefly before starting a new one (spaced repetition — this is what makes it stick)</li>
+      </ul>
+    </div>
+
+    <div class="plan-phase">
+      <div class="plan-weeks">Weeks 9–16</div>
+      <h3>Interleaving + Stretch</h3>
+      <p>Go back through everything, but mixed together — a real contest never tells you which topic a question is testing. Use the <a href="#mixed">Mixed Challenge</a> page for this.</p>
+      <ul>
+        <li>Practise identifying <em>which technique applies</em> before solving — that's the actual contest skill</li>
+        <li>Revisit any topic flagged "Needs practice" on the Progress page</li>
+        <li>Look for the harder twist in each topic — questions with two steps instead of one</li>
+      </ul>
+    </div>
+
+    <div class="plan-phase">
+      <div class="plan-weeks">Weeks 17–22</div>
+      <h3>Timed Mock Contests</h3>
+      <p>Real contests are timed and give no hints. Use the Mixed Challenge stopwatch and try a full round with no peeking at answers until the end.</p>
+      <ul>
+        <li>Re-run the Mixed Challenge round under time pressure every couple of weeks — use the stopwatch, no peeking at answers until the end</li>
+        <li>Practise contest-day habits: read the whole question first, skip and return if stuck, check units</li>
+        <li>Review mistakes the same day, while the thinking is still fresh</li>
+      </ul>
+    </div>
+
+    <div class="plan-phase">
+      <div class="plan-weeks">Weeks 23–26</div>
+      <h3>Weak-Spot Triage + Confidence Lap</h3>
+      <p>No new material. Fix only what the Progress page shows is shaky.</p>
+      <ul>
+        <li>Work through the "Needs Another Look" list on the Progress page — nothing else</li>
+        <li>In the final week, deliberately revisit your <em>strongest</em> topics — walk in confident, not still cramming weak spots</li>
+        <li>Pack pencils, a rubber, a ruler and a watch the night before (see the checklist at the bottom of this page)</li>
+      </ul>
+    </div>
+
+    <div class="plan-habit">
+      <h4>Daily habit — how to make this stick without a fight</h4>
+      <ul>
+        <li><strong>Same time, same place.</strong> Anchor it to something that already happens daily (right after breakfast) — consistency of <em>when</em> matters more than how long.</li>
+        <li><strong>Make the first step tiny.</strong> The rule is "just do one question." Starting is the hard part — momentum usually carries the rest.</li>
+        <li><strong>Keep a visible streak.</strong> A paper calendar with a sticker each day works better than any app at this age — don't break the chain.</li>
+        <li><strong>Let him choose sometimes.</strong> "Pick which topic today" — choice is one of the strongest motivators at this age.</li>
+        <li><strong>End on an easy win.</strong> Finish each session with one question you know he'll get right, even after a hard one.</li>
+        <li><strong>Make it social.</strong> A 5-minute "show me your cleverest solve today" ritual turns it into connection, not homework.</li>
+        <li><strong>Mix in surprise.</strong> An occasional riddle or "did you know" fact keeps it feeling like a puzzle, not a routine.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1. NUMBER & PLACE VALUE ============ -->
+<section class="page" id="number" style="--tab:var(--c-number)">
+  <div class="tab-label">Number</div>
+  <div class="page-inner">
+    <h2>Number &amp; Place Value</h2>
+    <div class="keyfacts">
+      <h3 style="margin-top:0;">Key facts</h3>
+      <ul>
+        <li>Know place value up to 1,000,000 (millions, hundred thousands, ten thousands...).</li>
+        <li>To round, look at the digit to the right of the place you're rounding to: 5 or more rounds up.</li>
+        <li>Negative numbers get smaller the further left they are on a number line: -8 &lt; -3.</li>
+        <li>Roman numerals: I=1, V=5, X=10, L=50, C=100, D=500, M=1000.</li>
+      </ul>
+    </div>
+    <div class="example">
+      <h3 style="margin-top:0;">Worked example</h3>
+      <p><strong>Round 84,650 to the nearest thousand.</strong></p>
+      <p>Look at the hundreds digit: 6. Since 6 ≥ 5, round up. 84,650 → <strong>85,000</strong>.</p>
+    </div>
+    <h3>Practice — 15 questions</h3>
+    <ol class="questions">
+      <li><div class="qrow"><p>Write 3,057,209 in words.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>Three million, fifty-seven thousand, two hundred and nine</p><div class="markrow" data-topic="number" data-q="1"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>What is the value of the digit 6 in 462,918?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>60,000</p><div class="markrow" data-topic="number" data-q="2"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Round 748,352 to the nearest thousand.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>748,000</p><div class="markrow" data-topic="number" data-q="3"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Round 3,499 to the nearest hundred.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>3,500</p><div class="markrow" data-topic="number" data-q="4"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Order from smallest to largest: 4506, 4056, 4605, 4065</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>4056, 4065, 4506, 4605</p><div class="markrow" data-topic="number" data-q="5"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>What is -7 + 12?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>5</p><div class="markrow" data-topic="number" data-q="6"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>The temperature was -4°C at night and rose by 9°C by midday. What was the midday temperature?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>5°C</p><div class="markrow" data-topic="number" data-q="7"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Write the next number: 2, 5, 11, 23, 47, ___ (double, then add 1)</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>95</p><div class="markrow" data-topic="number" data-q="8"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Using the digits 3, 8, 1, 6 once each, find the difference between the largest and smallest 4-digit numbers you can make.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>Largest 8631, smallest 1368, difference = 7263</p><div class="markrow" data-topic="number" data-q="9"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Which is bigger: 2⁵ or 5 × 2 × 3?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>2⁵ = 32, 5×2×3 = 30, so 2⁵ is bigger</p><div class="markrow" data-topic="number" data-q="10"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Round 62,499 to the nearest ten thousand.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>60,000</p><div class="markrow" data-topic="number" data-q="11"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Write LXIV as a normal number.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>64</p><div class="markrow" data-topic="number" data-q="12"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A number rounds to 500 when rounded to the nearest hundred. What is the smallest whole number it could be?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>450</p><div class="markrow" data-topic="number" data-q="13"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>What is -15 - (-6)?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>-9</p><div class="markrow" data-topic="number" data-q="14"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Fill the gap: 999,991, 999,992, ___, 999,994</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>999,993</p><div class="markrow" data-topic="number" data-q="15"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 2. ARITHMETIC ============ -->
+<section class="page" id="arithmetic" style="--tab:var(--c-arith)">
+  <div class="tab-label">Arithmetic</div>
+  <div class="page-inner">
+    <h2>Arithmetic &amp; Order of Operations</h2>
+    <div class="keyfacts">
+      <h3 style="margin-top:0;">Key facts</h3>
+      <ul>
+        <li>BODMAS: Brackets, Orders (powers), Division/Multiplication, Addition/Subtraction — work left to right within each level.</li>
+        <li>Column addition/subtraction: line up the place values carefully, carry or borrow as needed.</li>
+        <li>For tricky multiplications, break numbers apart (e.g. 47×26 = 47×20 + 47×6).</li>
+        <li>Doubling and halving are fast mental shortcuts — use them where you can.</li>
+      </ul>
+    </div>
+    <div class="example">
+      <h3 style="margin-top:0;">Worked example</h3>
+      <p><strong>Calculate 100 - 4 × (5 + 2)</strong></p>
+      <p>Brackets first: 5+2=7. Then multiplication: 4×7=28. Then subtraction: 100-28=<strong>72</strong>.</p>
+    </div>
+    <h3>Practice — 15 questions</h3>
+    <ol class="questions">
+      <li><div class="qrow"><p>3847 + 2956 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>6803</p><div class="markrow" data-topic="arithmetic" data-q="1"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>6001 - 2478 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>3523</p><div class="markrow" data-topic="arithmetic" data-q="2"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>47 × 26 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>1222</p><div class="markrow" data-topic="arithmetic" data-q="3"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>936 ÷ 12 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>78</p><div class="markrow" data-topic="arithmetic" data-q="4"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>8 × 7 + 6 × 5 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>56 + 30 = 86</p><div class="markrow" data-topic="arithmetic" data-q="5"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>(12 + 8) × 3 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>20 × 3 = 60</p><div class="markrow" data-topic="arithmetic" data-q="6"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>100 - 4 × (5 + 2) =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>100 - 28 = 72</p><div class="markrow" data-topic="arithmetic" data-q="7"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>15 × 15 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>225</p><div class="markrow" data-topic="arithmetic" data-q="8"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>504 ÷ 8 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>63</p><div class="markrow" data-topic="arithmetic" data-q="9"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>3.6 + 4.75 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>8.35</p><div class="markrow" data-topic="arithmetic" data-q="10"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>9.2 - 3.65 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>5.55</p><div class="markrow" data-topic="arithmetic" data-q="11"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>6 × 9 - 8 ÷ 2 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>54 - 4 = 50</p><div class="markrow" data-topic="arithmetic" data-q="12"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Double 168, then add 50.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>336 + 50 = 386</p><div class="markrow" data-topic="arithmetic" data-q="13"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Find half of 964, then subtract 30.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>482 - 30 = 452</p><div class="markrow" data-topic="arithmetic" data-q="14"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>7 × 8 × 5 (choose the easiest order)</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>8×5=40, 40×7=280</p><div class="markrow" data-topic="arithmetic" data-q="15"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 3. FRACTIONS, DECIMALS & PERCENTAGES ============ -->
+<section class="page" id="fractions" style="--tab:var(--c-frac)">
+  <div class="tab-label">Fractions</div>
+  <div class="page-inner">
+    <h2>Fractions, Decimals &amp; Percentages</h2>
+    <div class="keyfacts">
+      <h3 style="margin-top:0;">Key facts</h3>
+      <ul>
+        <li>To add/subtract fractions, find a common denominator first.</li>
+        <li>"Of" means multiply: 3/5 of 40 = 3/5 × 40.</li>
+        <li>Fraction → decimal → percentage: divide, then ×100 for a percentage.</li>
+        <li>10% is a quick way in: find 10%, then scale up or down (5% is half of 10%, etc.).</li>
+      </ul>
+    </div>
+    <div class="example">
+      <h3 style="margin-top:0;">Worked example</h3>
+      <p><strong>Find 15% of 60.</strong></p>
+      <p>10% of 60 = 6. 5% of 60 = 3 (half of 10%). 15% = 6 + 3 = <strong>9</strong>.</p>
+    </div>
+    <h3>Practice — 15 questions</h3>
+    <ol class="questions">
+      <li><div class="qrow"><p>1/2 + 1/4 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>3/4</p><div class="markrow" data-topic="fractions" data-q="1"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>3/5 of 40 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>24</p><div class="markrow" data-topic="fractions" data-q="2"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Convert 7/10 to a decimal.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>0.7</p><div class="markrow" data-topic="fractions" data-q="3"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Convert 0.35 to a percentage.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>35%</p><div class="markrow" data-topic="fractions" data-q="4"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>25% of 160 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>40</p><div class="markrow" data-topic="fractions" data-q="5"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Simplify 18/24.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>3/4</p><div class="markrow" data-topic="fractions" data-q="6"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>2/3 + 1/6 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>5/6</p><div class="markrow" data-topic="fractions" data-q="7"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Which is bigger: 3/4 or 7/10?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>3/4 (0.75 &gt; 0.7)</p><div class="markrow" data-topic="fractions" data-q="8"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>1 - 5/8 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>3/8</p><div class="markrow" data-topic="fractions" data-q="9"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Find 10% of 250, then double it.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>25 × 2 = 50</p><div class="markrow" data-topic="fractions" data-q="10"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Convert 9/4 to a mixed number.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>2 1/4</p><div class="markrow" data-topic="fractions" data-q="11"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>0.6 × 10 =</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>6</p><div class="markrow" data-topic="fractions" data-q="12"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>What is 3/8 as a decimal?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>0.375</p><div class="markrow" data-topic="fractions" data-q="13"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A pizza is cut into 8 slices. Tom eats 3, Ali eats 2. What fraction is left?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>3/8</p><div class="markrow" data-topic="fractions" data-q="14"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Find 15% of 60.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>6 + 3 = 9</p><div class="markrow" data-topic="fractions" data-q="15"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 4. RATIO & PROPORTION ============ -->
+<section class="page" id="ratio" style="--tab:var(--c-ratio)">
+  <div class="tab-label">Ratio</div>
+  <div class="page-inner">
+    <h2>Ratio &amp; Proportion</h2>
+    <div class="keyfacts">
+      <h3 style="margin-top:0;">Key facts</h3>
+      <ul>
+        <li>A ratio like 2:3 splits an amount into 2+3=5 equal parts.</li>
+        <li>Find the value of one part first, then scale up to find each share.</li>
+        <li>For proportion problems, find "the value of one" (e.g. cost of 1 item) before scaling.</li>
+        <li>Simplify ratios the same way you simplify fractions — divide by the highest common factor.</li>
+      </ul>
+    </div>
+    <div class="example">
+      <h3 style="margin-top:0;">Worked example</h3>
+      <p><strong>A £45 prize fund is shared between Man of the Match and Young Player of the Match in the ratio 4:5. Find the larger share.</strong></p>
+      <p>Total parts = 4+5 = 9. One part = £45÷9 = £5. Larger share = 5 parts = <strong>£25</strong>.</p>
+    </div>
+    <h3>Practice — 15 questions</h3>
+    <ol class="questions">
+      <li><div class="qrow"><p>A £20 Player of the Match prize is shared between two players in the ratio 2:3.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>£8 and £12</p><div class="markrow" data-topic="ratio" data-q="1"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A team's sports-drink concentrate: 4 players need 200ml. How much is needed for 10 players?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>500ml</p><div class="markrow" data-topic="ratio" data-q="2"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>The ratio of forwards to defenders in a football academy squad is 3:5. There are 24 players in total. How many defenders?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>8 parts=24, 1 part=3, defenders = 5×3 = 15</p><div class="markrow" data-topic="ratio" data-q="3"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A striker scored 15 goals with his right foot and 25 with his left this season. Simplify the ratio of right-foot to left-foot goals.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>3:5</p><div class="markrow" data-topic="ratio" data-q="4"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>For every 2 red cards shown this season there are 5 yellow cards. If there are 10 red cards, how many yellow?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>25</p><div class="markrow" data-topic="ratio" data-q="5"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A map scale is 1cm : 5km. A distance measures 8cm on the map. What is the real distance?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>40km</p><div class="markrow" data-topic="ratio" data-q="6"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Share 60 match tickets between three fan groups in the ratio 1:2:3.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>10, 20, 30</p><div class="markrow" data-topic="ratio" data-q="7"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>3 football stickers cost £1.50. How much do 7 stickers cost?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>1 sticker = 50p, 7 stickers = £3.50</p><div class="markrow" data-topic="ratio" data-q="8"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Two numbers are in the ratio 4:7. The difference between the parts is 12. Find both numbers.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>Difference is 3 parts, so 1 part = 4. Numbers are 16 and 28</p><div class="markrow" data-topic="ratio" data-q="9"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A team coach travels 120 miles in 3 hours at a constant speed to an away match. How far does it travel in 5 hours?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>40 miles/hour × 5 = 200 miles</p><div class="markrow" data-topic="ratio" data-q="10"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Pitch line-marking paint is mixed blue:white in the ratio 2:3. For 3 litres of white, how much blue is needed?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>2 litres</p><div class="markrow" data-topic="ratio" data-q="11"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>The ratio of home wins to away wins for a team is 5:4. There are 9 more home wins than away wins. How many home wins are there?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>Difference is 1 part = 9. Home wins = 5×9 = 45</p><div class="markrow" data-topic="ratio" data-q="12"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>£45 is shared in the ratio 4:5. Find the larger share.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>£25</p><div class="markrow" data-topic="ratio" data-q="13"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>5 match-day programmes cost £2. How much do 12 programmes cost?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>1 programme = 40p, 12 programmes = £4.80</p><div class="markrow" data-topic="ratio" data-q="14"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Two numbers are in ratio 3:8 and sum to 66. Find the numbers.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>11 parts=66, 1 part=6. Numbers are 18 and 48</p><div class="markrow" data-topic="ratio" data-q="15"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 5. MEASUREMENT ============ -->
+<section class="page" id="measurement" style="--tab:var(--c-measure)">
+  <div class="tab-label">Measurement</div>
+  <div class="page-inner">
+    <h2>Measurement</h2>
+    <div class="keyfacts">
+      <h3 style="margin-top:0;">Key facts</h3>
+      <ul>
+        <li>Length: 1km = 1000m, 1m = 100cm, 1cm = 10mm.</li>
+        <li>Mass: 1kg = 1000g. Capacity: 1L = 1000ml.</li>
+        <li>Use the 24-hour clock for contest questions and watch for times crossing the hour.</li>
+        <li>Perimeter = distance around a shape; area of a rectangle = length × width.</li>
+      </ul>
+    </div>
+    <div class="example">
+      <h3 style="margin-top:0;">Worked example</h3>
+      <p><strong>A football highlights show starts at 14:35 and lasts 105 minutes. What time does it end?</strong></p>
+      <p>105 minutes = 1 hour 45 minutes. 14:35 + 1:00 = 15:35. 15:35 + 45 min = <strong>16:20</strong>.</p>
+    </div>
+    <h3>Practice — 15 questions</h3>
+    <ol class="questions">
+      <li><div class="qrow"><p>Convert 3.5km to metres.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>3500m</p><div class="markrow" data-topic="measurement" data-q="1"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Convert 750ml to litres.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>0.75L</p><div class="markrow" data-topic="measurement" data-q="2"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A football highlights show starts at 14:35 and lasts 105 minutes. What time does it end?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>16:20</p><div class="markrow" data-topic="measurement" data-q="3"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Find the perimeter of a five-a-side pitch marking measuring 12m by 7m.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>38m</p><div class="markrow" data-topic="measurement" data-q="4"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Convert 2.5 hours to minutes.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>150 minutes</p><div class="markrow" data-topic="measurement" data-q="5"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A water dispenser at training holds 1.2L. How many 150ml cups can be filled?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>8</p><div class="markrow" data-topic="measurement" data-q="6"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Convert 4200g to kg.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>4.2kg</p><div class="markrow" data-topic="measurement" data-q="7"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A team trained for 2h 45min on Monday and 1h 35min on Wednesday. What was the total training time?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>4h 20min</p><div class="markrow" data-topic="measurement" data-q="8"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A pitch marking has an area of 48m² and a width of 6m. Find its length.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>8m</p><div class="markrow" data-topic="measurement" data-q="9"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Convert 1/4 of a metre to centimetres.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>25cm</p><div class="markrow" data-topic="measurement" data-q="10"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A team coach to an away match departs at 09:50 and takes 3h 40min. What time does it arrive?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>13:30</p><div class="markrow" data-topic="measurement" data-q="11"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>The team travels roughly 5 miles to the stadium. Convert this to km (1 mile ≈ 1.6km).</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>8km</p><div class="markrow" data-topic="measurement" data-q="12"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Find the perimeter of a square with side 9.5cm.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>38cm</p><div class="markrow" data-topic="measurement" data-q="13"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A post-match recovery snack needs 0.45kg of oats. Convert this to grams.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>450g</p><div class="markrow" data-topic="measurement" data-q="14"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A live football match on TV starts at 19:50 and lasts 2 hours 10 minutes. What time does it end?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>22:00</p><div class="markrow" data-topic="measurement" data-q="15"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 6. GEOMETRY ============ -->
+<section class="page" id="geometry" style="--tab:var(--c-geo)">
+  <div class="tab-label">Geometry</div>
+  <div class="page-inner">
+    <h2>Geometry</h2>
+    <div class="keyfacts">
+      <h3 style="margin-top:0;">Key facts</h3>
+      <ul>
+        <li>Angles in a triangle sum to 180°; angles in a quadrilateral sum to 360°.</li>
+        <li>Angles on a straight line sum to 180°; angles around a point sum to 360°.</li>
+        <li>To reflect in the x-axis, flip the sign of the y-coordinate; in the y-axis, flip the sign of the x-coordinate.</li>
+        <li>Know your 2D and 3D shape names, faces, edges and vertices.</li>
+      </ul>
+    </div>
+    <div class="example">
+      <h3 style="margin-top:0;">Worked example</h3>
+      <p><strong>Three angles meet at a point. Two of them are 140° and 90°. Find the third.</strong></p>
+      <p>Angles around a point sum to 360°. 360 - 140 - 90 = <strong>130°</strong>.</p>
+    </div>
+    <h3>Practice — 15 questions</h3>
+    <ol class="questions">
+      <li><div class="qrow"><p>What do the interior angles of a triangle sum to?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>180°</p><div class="markrow" data-topic="geometry" data-q="1"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A triangle has angles 55° and 65°. Find the third angle.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>60°</p><div class="markrow" data-topic="geometry" data-q="2"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>What do the interior angles of a quadrilateral sum to?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>360°</p><div class="markrow" data-topic="geometry" data-q="3"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>How many lines of symmetry does a square have?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>4</p><div class="markrow" data-topic="geometry" data-q="4"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Name a quadrilateral with exactly one pair of parallel sides.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>A trapezium</p><div class="markrow" data-topic="geometry" data-q="5"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>What type of angle is 110°?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>Obtuse</p><div class="markrow" data-topic="geometry" data-q="6"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Find each interior angle of a regular hexagon.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>Sum = (6-2)×180 = 720°, each angle = 720÷6 = 120°</p><div class="markrow" data-topic="geometry" data-q="7"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Reflect the point (3,4) in the x-axis.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>(3,-4)</p><div class="markrow" data-topic="geometry" data-q="8"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Two angles lie on a straight line. One is 65°. Find the other.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>180 - 65 = 115°</p><div class="markrow" data-topic="geometry" data-q="9"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Three angles meet at a point. Two of them are 140° and 90°. Find the third.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>360 - 140 - 90 = 130°</p><div class="markrow" data-topic="geometry" data-q="10"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>How many faces does a cube have?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>6</p><div class="markrow" data-topic="geometry" data-q="11"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>How many edges does a triangular prism have?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>9</p><div class="markrow" data-topic="geometry" data-q="12"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>What is a 5-sided shape called?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>A pentagon</p><div class="markrow" data-topic="geometry" data-q="13"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Reflect the point (-2,5) in the y-axis.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>(2,5)</p><div class="markrow" data-topic="geometry" data-q="14"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>What is the size of each angle in an equilateral triangle?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>60°</p><div class="markrow" data-topic="geometry" data-q="15"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 7. STATISTICS ============ -->
+<section class="page" id="statistics" style="--tab:var(--c-stats)">
+  <div class="tab-label">Statistics</div>
+  <div class="page-inner">
+    <h2>Statistics</h2>
+    <div class="keyfacts">
+      <h3 style="margin-top:0;">Key facts</h3>
+      <ul>
+        <li>Mean = total ÷ how many numbers there are.</li>
+        <li>Median = the middle value once numbers are ordered (average the middle two if there's an even amount).</li>
+        <li>Mode = the value that appears most often. Range = largest - smallest.</li>
+        <li>Read charts carefully — check the scale on a bar chart or pictogram key before calculating.</li>
+      </ul>
+    </div>
+    <div class="example">
+      <h3 style="margin-top:0;">Worked example</h3>
+      <p><strong>Five match ratings out of 10 are 6, 7, 7, 9 and X. Their mean is 8. Find X.</strong></p>
+      <p>Total needed = 8×5 = 40. Current total = 6+7+7+9 = 29. X = 40 - 29 = <strong>11</strong>.</p>
+    </div>
+    <h3>Practice — 15 questions</h3>
+    <ol class="questions">
+      <li><div class="qrow"><p>Find the mean of 4, 8, 6, 10, 2.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>Total 30 ÷ 5 = 6</p><div class="markrow" data-topic="statistics" data-q="1"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Find the median of 3, 9, 5, 1, 7.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>Ordered: 1,3,5,7,9 → median = 5</p><div class="markrow" data-topic="statistics" data-q="2"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Find the mode of 2, 3, 3, 5, 3, 7, 2.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>3</p><div class="markrow" data-topic="statistics" data-q="3"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Find the range of 12, 45, 8, 30.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>45 - 8 = 37</p><div class="markrow" data-topic="statistics" data-q="4"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A bar chart shows goals scored this season: Player A 12, Player B 9, Player C 5, Player D 4. How many goals in total?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>30</p><div class="markrow" data-topic="statistics" data-q="5"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Using the same data, how many more goals did Player A score than Player C?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>7</p><div class="markrow" data-topic="statistics" data-q="6"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>The mean of 5 numbers is 8. What is their total?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>40</p><div class="markrow" data-topic="statistics" data-q="7"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Five match ratings out of 10 are 6, 7, 7, 9 and X. Their mean is 8. Find X.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>40 - 29 = 11</p><div class="markrow" data-topic="statistics" data-q="8"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>On a pictogram, 1 symbol = 4 goals. What do 3.5 symbols represent?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>14 goals</p><div class="markrow" data-topic="statistics" data-q="9"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>In a survey of 50 fans, 40% said striker was their favourite position. How many fans is that?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>20</p><div class="markrow" data-topic="statistics" data-q="10"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Find the mean of 1.5, 2.5, 3.5, 4.5.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>Total 12 ÷ 4 = 3</p><div class="markrow" data-topic="statistics" data-q="11"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>On a pie chart of shirt sales, the home-shirt sector measures 90° out of 360°. What percentage is home shirts?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>1/4 = 25%</p><div class="markrow" data-topic="statistics" data-q="12"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Find the median of 2, 4, 4, 6, 8, 10.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>Middle two are 4 and 6, average = 5</p><div class="markrow" data-topic="statistics" data-q="13"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Find the range of match attendances (in hundreds): 100, 55, 78, 62, 90.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>100 - 55 = 45</p><div class="markrow" data-topic="statistics" data-q="14"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>The mode of goals-per-match figures 5, 7, 7, 9, 7, 3 is 7. How many times does it appear?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>3 times</p><div class="markrow" data-topic="statistics" data-q="15"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 8. PROBLEM SOLVING ============ -->
+<section class="page" id="problemsolving" style="--tab:var(--c-problem)">
+  <div class="tab-label">Problem Solving</div>
+  <div class="page-inner">
+    <h2>Problem-Solving &amp; Logic</h2>
+    <div class="keyfacts">
+      <h3 style="margin-top:0;">Key facts</h3>
+      <ul>
+        <li>Read the question twice. Underline the numbers and what's actually being asked.</li>
+        <li>Work backwards from the answer when a question describes a chain of operations.</li>
+        <li>For "two unknowns" problems, try substitution or trial and adjustment.</li>
+        <li>Check your answer makes sense in context (e.g. you can't have half a person).</li>
+      </ul>
+    </div>
+    <div class="example">
+      <h3 style="margin-top:0;">Worked example</h3>
+      <p><strong>A farmer has chickens and cows. There are 10 heads and 26 legs in total. How many cows are there?</strong></p>
+      <p>If all 10 animals were chickens, there would be 20 legs. There are 6 extra legs, and each cow has 2 extra legs compared to a chicken, so there are 6÷2 = <strong>3 cows</strong> (and 7 chickens).</p>
+    </div>
+    <h3>Practice — 15 questions</h3>
+    <ol class="questions">
+      <li><div class="qrow"><p>I think of a number, double it, add 5, and get 29. What was my number?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>(29-5)÷2 = 12</p><div class="markrow" data-topic="problemsolving" data-q="1"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A farmer has chickens and cows totalling 10 heads and 26 legs. How many cows are there?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>3 cows, 7 chickens</p><div class="markrow" data-topic="problemsolving" data-q="2"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Three consecutive numbers sum to 84. Find them.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>27, 28, 29</p><div class="markrow" data-topic="problemsolving" data-q="3"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A number is multiplied by 3, then 7 is subtracted, giving 20. Find the number.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>(20+7)÷3 = 9</p><div class="markrow" data-topic="problemsolving" data-q="4"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Sam has £50 in match-day spending money. He spends 2/5 on a shirt, then 1/4 of what's left on a programme. How much does he have left?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>£50-£20=£30, £30-£7.50=£22.50</p><div class="markrow" data-topic="problemsolving" data-q="5"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Continue the pattern of square numbers: 1, 4, 9, 16, 25, ___</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>36</p><div class="markrow" data-topic="problemsolving" data-q="6"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>In the league table, Amy's team finished 3 places above Ben's team, whose team finished 2 places below Cara's team. Cara's team finished 4th. Where did Amy's team finish?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>Ben's team=6th, Amy's team=3rd</p><div class="markrow" data-topic="problemsolving" data-q="7"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A box of 48 football stickers is shared equally so each collector gets 6. How many collectors are there?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>8</p><div class="markrow" data-topic="problemsolving" data-q="8"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>The sum of two teams' league points is 45 and the difference is 7. What are their points totals?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>26 and 19</p><div class="markrow" data-topic="problemsolving" data-q="9"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A stadium scoreboard clock loses 3 minutes every hour. Set correctly at 12:00, what does it show when the real time is 15:00?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>Loses 9 min over 3 hours → shows 14:51</p><div class="markrow" data-topic="problemsolving" data-q="10"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A ladder has 12 rungs, each 25cm apart. What is the distance from the first rung to the last?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>11 gaps × 25cm = 275cm</p><div class="markrow" data-topic="problemsolving" data-q="11"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Continue the Fibonacci-style pattern: 1, 1, 2, 3, 5, 8, ___</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>13</p><div class="markrow" data-topic="problemsolving" data-q="12"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Half of a number, plus 8, equals 20. Find the number.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>24</p><div class="markrow" data-topic="problemsolving" data-q="13"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>A stadium sells 3 times as many general tickets as VIP tickets, with 96 tickets sold in total. How many general tickets were sold?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>4 parts=96, VIP=24, general=72</p><div class="markrow" data-topic="problemsolving" data-q="14"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      <li><div class="qrow"><p>Match tickets cost £3 for a family pack of 4, or £1 each individually. What is the cheapest way to buy exactly 10 tickets, and what does it cost?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>2 packs (8 tickets, £6) + 2 singles (£2) = £8</p><div class="markrow" data-topic="problemsolving" data-q="15"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ MIXED CHALLENGE ============ -->
+<section class="page" id="mixed" style="--tab:var(--ink)">
+  <div class="tab-label">Mixed Challenge</div>
+  <div class="page-inner">
+    <h2>Mixed Challenge</h2>
+    <p style="font-size:.95rem; color:var(--ink-soft); margin-top:-6px;">16 questions, all topics shuffled together, no topic labels. This is what a real contest actually feels like — working out <em>which</em> technique to use is half the test. Aim for 20–25 minutes.</p>
+
+    <div class="stopwatch">
+      <span class="stopwatch-time" id="swTime">00:00</span>
+      <button type="button" id="swStart">Start</button>
+      <button type="button" id="swPause">Pause</button>
+      <button type="button" id="swReset">Reset</button>
+    </div>
+
+    <div class="mixed-round">
+      <ol class="questions">
+        <li><div class="qrow"><p>Round 3,062,000 to the nearest hundred thousand.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>3,100,000</p><div class="markrow" data-topic="mixed" data-q="1"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>A stadium holds 42,619 fans at full capacity. Round this to the nearest thousand.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>43,000</p><div class="markrow" data-topic="mixed" data-q="2"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>Work out 6 × (15 - 7) + 12.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>6×8+12 = 60</p><div class="markrow" data-topic="mixed" data-q="3"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>A ticket office sold 3,847 tickets on Saturday and 2,956 on Sunday. How many in total?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>6,803</p><div class="markrow" data-topic="mixed" data-q="4"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>3/8 of a 24-player squad are defenders. How many defenders is that?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>24 × 3/8 = 9</p><div class="markrow" data-topic="mixed" data-q="5"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>A match programme costs £2.40. If the price is cut by 25%, what is the new price?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>25% of £2.40 = £0.60. New price = £1.80</p><div class="markrow" data-topic="mixed" data-q="6"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>Two clubs share £360,000 of prize money in the ratio 5:4. Find the smaller share.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>9 parts=£360,000, 1 part=£40,000. Smaller share = 4×£40,000 = £160,000</p><div class="markrow" data-topic="mixed" data-q="7"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>A kit sponsor prints shirts in a home:away ratio of 3:2. If 45 home shirts are printed, how many away shirts?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>45÷3=15, away = 2×15 = 30</p><div class="markrow" data-topic="mixed" data-q="8"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>A match kicks off at 15:00 and lasts 90 minutes plus 15 minutes of stoppage time. What time does it finish?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>90+15=105min = 1h45min. 15:00 + 1:45 = 16:45</p><div class="markrow" data-topic="mixed" data-q="9"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>A pitch is 105m long and 68m wide. Find its perimeter.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>2×(105+68) = 346m</p><div class="markrow" data-topic="mixed" data-q="10"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>A triangular pitch-side flag has angles of 90° and 35°. Find the third angle.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>180 - 90 - 35 = 55°</p><div class="markrow" data-topic="mixed" data-q="11"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>How many lines of symmetry does a rectangular football pitch have?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>2</p><div class="markrow" data-topic="mixed" data-q="12"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>A striker's goals in 5 matches: 2, 0, 3, 1, 4. Find the mean.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>Total 10 ÷ 5 = 2</p><div class="markrow" data-topic="mixed" data-q="13"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>Attendance over 4 matches: 42,000, 38,500, 45,200, 40,300. Find the range.</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>45,200 - 38,500 = 6,700</p><div class="markrow" data-topic="mixed" data-q="14"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>In a five-a-side tournament there are 8 teams. Each team plays every other team once. How many matches are played in total?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>8×7÷2 = 28 matches</p><div class="markrow" data-topic="mixed" data-q="15"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+        <li><div class="qrow"><p>A goalkeeper saves 4 out of every 5 penalties he faces. If he faces 20 penalties this season, how many does he save?</p></div><details><summary>Show answer</summary><p class="marked"><span class="tick">✓</span>20 × 4/5 = 16</p><div class="markrow" data-topic="mixed" data-q="16"><button type="button" class="mark-btn mark-correct">&#10003; Got it</button><button type="button" class="mark-btn mark-retry">&#8635; Needs practice</button></div></details></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRESS TRACKER ============ -->
+<section class="page" id="tracker" style="--tab:var(--red)">
+  <div class="tab-label">Progress</div>
+  <div class="page-inner report">
+    <h2>Progress Report</h2>
+    <p class="tracker-status" id="trackerStatus">Loading your progress…</p>
+
+    <div class="report-table">
+      <div class="report-row">
+        <span class="report-label" style="color:var(--c-number)">Number</span>
+        <div class="bar-track"><div class="bar-fill" id="fill-number" style="background:var(--c-number)"></div></div>
+        <span class="report-count" id="count-number">0/15</span>
+      </div>
+      <div class="report-row">
+        <span class="report-label" style="color:var(--c-arith)">Arithmetic</span>
+        <div class="bar-track"><div class="bar-fill" id="fill-arithmetic" style="background:var(--c-arith)"></div></div>
+        <span class="report-count" id="count-arithmetic">0/15</span>
+      </div>
+      <div class="report-row">
+        <span class="report-label" style="color:var(--c-frac)">Fractions</span>
+        <div class="bar-track"><div class="bar-fill" id="fill-fractions" style="background:var(--c-frac)"></div></div>
+        <span class="report-count" id="count-fractions">0/15</span>
+      </div>
+      <div class="report-row">
+        <span class="report-label" style="color:var(--c-ratio)">Ratio</span>
+        <div class="bar-track"><div class="bar-fill" id="fill-ratio" style="background:var(--c-ratio)"></div></div>
+        <span class="report-count" id="count-ratio">0/15</span>
+      </div>
+      <div class="report-row">
+        <span class="report-label" style="color:var(--c-measure)">Measurement</span>
+        <div class="bar-track"><div class="bar-fill" id="fill-measurement" style="background:var(--c-measure)"></div></div>
+        <span class="report-count" id="count-measurement">0/15</span>
+      </div>
+      <div class="report-row">
+        <span class="report-label" style="color:var(--c-geo)">Geometry</span>
+        <div class="bar-track"><div class="bar-fill" id="fill-geometry" style="background:var(--c-geo)"></div></div>
+        <span class="report-count" id="count-geometry">0/15</span>
+      </div>
+      <div class="report-row">
+        <span class="report-label" style="color:var(--c-stats)">Statistics</span>
+        <div class="bar-track"><div class="bar-fill" id="fill-statistics" style="background:var(--c-stats)"></div></div>
+        <span class="report-count" id="count-statistics">0/15</span>
+      </div>
+      <div class="report-row">
+        <span class="report-label" style="color:var(--c-problem)">Problem Solving</span>
+        <div class="bar-track"><div class="bar-fill" id="fill-problemsolving" style="background:var(--c-problem)"></div></div>
+        <span class="report-count" id="count-problemsolving">0/15</span>
+      </div>
+      <div class="report-row">
+        <span class="report-label" style="color:var(--ink)">Mixed Challenge</span>
+        <div class="bar-track"><div class="bar-fill" id="fill-mixed" style="background:var(--ink)"></div></div>
+        <span class="report-count" id="count-mixed">0/16</span>
+      </div>
+    </div>
+    <p style="font-size:.8rem; color:var(--ink-soft); margin-top:-8px;">Each bar shows how much you've attempted. The number in brackets is how many of those you got right.</p>
+
+    <div class="overall">
+      <h3 style="margin-top:0;">Overall</h3>
+      <div class="bar-track"><div class="bar-fill" id="overallFill"></div></div>
+      <p id="overallText">0/136 questions attempted (0%)</p>
+      <p class="grade" id="gradeText"></p>
+    </div>
+
+    <div class="needslist" id="needsList" style="display:none;">
+      <h3>Needs Another Look</h3>
+      <p style="font-size:.85rem; color:var(--ink-soft); margin-top:0;">Everything currently marked ↻ Needs practice. This list is exactly what to focus on in the final weeks before the contest.</p>
+      <ul id="needsListItems"></ul>
+    </div>
+
+    <button class="reset-btn" id="resetBtn" type="button">Clear all progress</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <h2>Contest day checklist</h2>
+    <ul class="checklist">
+      <li>Sleep well the night before — a tired brain makes silly slips, not maths mistakes.</li>
+      <li>Pack two pencils, a rubber, a ruler and a watch (calculators are usually not allowed).</li>
+      <li>Read every question fully before starting — the tricky part is often in the last sentence.</li>
+      <li>If you're stuck, move on and come back — don't lose time on one question.</li>
+      <li>Always check units, and check your answer makes sense in real life.</li>
+      <li>Leave a couple of minutes at the end to check your working.</li>
+    </ul>
+    <p class="foot-note">Year 5 Contest Preparation · 8 topics · 120 practice questions + 16 mixed challenge questions</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var STORAGE_KEY = 'lev-maths-progress';
+
+  var TOPICS = [
+    {id:"number", total:15, label:"Number"},
+    {id:"arithmetic", total:15, label:"Arithmetic"},
+    {id:"fractions", total:15, label:"Fractions"},
+    {id:"ratio", total:15, label:"Ratio"},
+    {id:"measurement", total:15, label:"Measurement"},
+    {id:"geometry", total:15, label:"Geometry"},
+    {id:"statistics", total:15, label:"Statistics"},
+    {id:"problemsolving", total:15, label:"Problem Solving"},
+    {id:"mixed", total:16, label:"Mixed Challenge"}
+  ];
+  var TOTAL_ALL = TOPICS.reduce(function(s,t){return s+t.total;}, 0);
+  var progress = {}; // key "topic-q" -> "correct" | "retry"
+
+  function accuracyMessage(attempted, correct){
+    if(attempted === 0) return "Not started yet — mark your first question to begin.";
+    var pct = Math.round((correct / attempted) * 100);
+    if(pct >= 90) return "Excellent — you're getting almost everything right (" + pct + "% accurate so far).";
+    if(pct >= 75) return "Strong — most answers are correct (" + pct + "% accurate so far).";
+    if(pct >= 50) return "Good progress — keep practising the ones you're missing (" + pct + "% accurate so far).";
+    if(pct >= 25) return "Getting there — revisit your weak spots (" + pct + "% accurate so far).";
+    return "Just started — keep going, every question helps (" + pct + "% accurate so far).";
+  }
+
+  function loadProgress(){
+    try{
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){
+      return {};
+    }
+  }
+
+  function saveProgress(data){
+    try{
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }catch(e){
+      console.error('Could not save progress', e);
+    }
+  }
+
+  function updateTracker(){
+    var totalAttempted = 0, totalCorrect = 0;
+    var needsItems = [];
+
+    TOPICS.forEach(function(t){
+      var attempted = 0, correct = 0;
+      for(var i=1; i<=t.total; i++){
+        var key = t.id + '-' + i;
+        var state = progress[key];
+        if(state === 'correct' || state === 'retry') attempted++;
+        if(state === 'correct') correct++;
+        if(state === 'retry') needsItems.push({topic:t.id, label:t.label, q:i});
+      }
+      totalAttempted += attempted;
+      totalCorrect += correct;
+      var fill = document.getElementById('fill-' + t.id);
+      var label = document.getElementById('count-' + t.id);
+      if(fill) fill.style.width = (attempted / t.total * 100) + '%';
+      if(label) label.textContent = attempted + '/' + t.total + ' (' + correct + ' ✓)';
+    });
+
+    var pct = Math.round((totalAttempted / TOTAL_ALL) * 100);
+    var overallFill = document.getElementById('overallFill');
+    var overallText = document.getElementById('overallText');
+    var gradeText = document.getElementById('gradeText');
+    if(overallFill) overallFill.style.width = pct + '%';
+    if(overallText) overallText.textContent = totalAttempted + '/' + TOTAL_ALL + ' questions attempted (' + pct + '%), ' + totalCorrect + ' correct';
+    if(gradeText) gradeText.textContent = accuracyMessage(totalAttempted, totalCorrect);
+
+    var needsList = document.getElementById('needsList');
+    var needsItemsEl = document.getElementById('needsListItems');
+    if(needsList && needsItemsEl){
+      if(needsItems.length === 0){
+        needsList.style.display = 'none';
+      }else{
+        needsList.style.display = '';
+        needsItemsEl.innerHTML = needsItems.map(function(it){
+          return '<li><a href="#' + it.topic + '">' + it.label + ' — Question ' + it.q + '</a></li>';
+        }).join('');
+      }
+    }
+  }
+
+  function applyMarkedStates(){
+    document.querySelectorAll('.markrow').forEach(function(row){
+      var key = row.dataset.topic + '-' + row.dataset.q;
+      var state = progress[key];
+      var correctBtn = row.querySelector('.mark-correct');
+      var retryBtn = row.querySelector('.mark-retry');
+      if(correctBtn) correctBtn.classList.toggle('active', state === 'correct');
+      if(retryBtn) retryBtn.classList.toggle('active', state === 'retry');
+    });
+  }
+
+  function attachListeners(){
+    document.querySelectorAll('.markrow').forEach(function(row){
+      var key = row.dataset.topic + '-' + row.dataset.q;
+      var correctBtn = row.querySelector('.mark-correct');
+      var retryBtn = row.querySelector('.mark-retry');
+      if(correctBtn) correctBtn.addEventListener('click', function(){
+        progress[key] = (progress[key] === 'correct') ? undefined : 'correct';
+        if(progress[key] === undefined) delete progress[key];
+        applyMarkedStates();
+        saveProgress(progress);
+        updateTracker();
+      });
+      if(retryBtn) retryBtn.addEventListener('click', function(){
+        progress[key] = (progress[key] === 'retry') ? undefined : 'retry';
+        if(progress[key] === undefined) delete progress[key];
+        applyMarkedStates();
+        saveProgress(progress);
+        updateTracker();
+      });
+    });
+  }
+
+  var resetBtn = document.getElementById('resetBtn');
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(){
+      if(!window.confirm('Clear all your marked progress? This cannot be undone.')) return;
+      progress = {};
+      applyMarkedStates();
+      saveProgress(progress);
+      updateTracker();
+    });
+  }
+
+  (function init(){
+    progress = loadProgress();
+    applyMarkedStates();
+    attachListeners();
+    updateTracker();
+    var status = document.getElementById('trackerStatus');
+    if(status) status.textContent = 'Your progress is saved automatically and privately on this device.';
+  })();
+
+  /* ---------- STOPWATCH (Mixed Challenge) ---------- */
+  (function(){
+    var timeEl = document.getElementById('swTime');
+    if(!timeEl) return;
+    var startBtn = document.getElementById('swStart');
+    var pauseBtn = document.getElementById('swPause');
+    var resetBtn2 = document.getElementById('swReset');
+    var seconds = 0, timer = null;
+
+    function render(){
+      var m = Math.floor(seconds / 60);
+      var s = seconds % 60;
+      timeEl.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    startBtn.addEventListener('click', function(){
+      if(timer) return;
+      timer = window.setInterval(function(){ seconds++; render(); }, 1000);
+    });
+    pauseBtn.addEventListener('click', function(){
+      window.clearInterval(timer);
+      timer = null;
+    });
+    resetBtn2.addEventListener('click', function(){
+      window.clearInterval(timer);
+      timer = null;
+      seconds = 0;
+      render();
+    });
+    render();
+  })();
+})();
+</script>
+
+</body>
+</html>
